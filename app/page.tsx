@@ -128,7 +128,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex flex-col justify-between">
       <div>
         <Navbar isAdminLoggedIn={isAdminLoggedIn} />
 
@@ -147,9 +147,9 @@ export default function HomePage() {
             onGridLayoutChange={handleGridLayoutChange}
           />
 
-          {/* Desktop Layout Split: Left sidebar (4 cols) & Right grid (8 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="hidden lg:block lg:col-span-4">
+          {/* Desktop Layout Split: Slim glass rail & Right grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-[72px_minmax(0,1fr)] gap-6 items-start">
+            <div className="hidden lg:block lg:self-stretch">
               <FilterSidebar
                 filters={filters}
                 onFilterChange={handleFilterChange}
@@ -164,7 +164,7 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="lg:col-span-8">
+            <div>
               {isLoading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[1, 2, 3, 4, 5, 6].map((i) => (

@@ -21,10 +21,8 @@ export default function Navbar({ isAdminLoggedIn }: { isAdminLoggedIn?: boolean 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-800/80 py-3 shadow-2xl"
-            : "bg-[#09090b]/90 backdrop-blur-sm border-b border-zinc-800/60 py-4"
+        className={`glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled ? "py-3 shadow-2xl" : "py-4"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -64,13 +62,10 @@ export default function Navbar({ isAdminLoggedIn }: { isAdminLoggedIn?: boolean 
             {/* Admin Portal */}
             <Link
               href={isAdminLoggedIn ? "/admin" : "/login"}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold tracking-wide uppercase transition-all duration-200 ${
-                isAdminLoggedIn
-                  ? "bg-rose-600/20 text-rose-400 border border-rose-500/40 hover:bg-rose-600 hover:text-white shadow-md shadow-rose-950/30"
-                  : "bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-rose-500/50 hover:text-white hover:bg-zinc-800"
-              }`}
+              data-active={isAdminLoggedIn ? "true" : undefined}
+              className="glass-item flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold tracking-wide uppercase text-white/90"
             >
-              <ShieldCheck className={`w-4 h-4 ${isAdminLoggedIn ? "text-rose-400" : "text-zinc-400"}`} />
+              <ShieldCheck className={`w-4 h-4 ${isAdminLoggedIn ? "text-white" : "text-rose-400"}`} />
               {isAdminLoggedIn ? "Admin Dashboard" : "Admin Login"}
             </Link>
           </nav>
@@ -79,14 +74,15 @@ export default function Navbar({ isAdminLoggedIn }: { isAdminLoggedIn?: boolean 
           <div className="flex md:hidden items-center gap-3">
             <Link
               href={isAdminLoggedIn ? "/admin" : "/login"}
-              className="px-3 py-1.5 rounded-lg text-xs bg-rose-600/20 border border-rose-500/30 text-rose-400 font-medium"
+              data-active={isAdminLoggedIn ? "true" : undefined}
+              className="glass-item px-3 py-1.5 rounded-lg text-xs text-white/90 font-medium"
             >
               {isAdminLoggedIn ? "Admin" : "Login"}
             </Link>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white"
+              className="glass-item p-2 rounded-lg text-zinc-200 hover:text-white cursor-pointer"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
