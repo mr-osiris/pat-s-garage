@@ -66,6 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${sansFont.variable} ${monoFont.variable}`}>
       <body className="min-h-screen bg-[#09090b] text-zinc-100 antialiased flex flex-col font-sans selection:bg-rose-600 selection:text-white">
+        <div aria-hidden className="ambient-bg" />
         {children}
       </body>
     </html>
